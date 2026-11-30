@@ -18,6 +18,7 @@
 /// </copyright>
 ///
 //////////////////////////////////////////////////////////////////////
+#include "xbp.ch"
 
 #pragma library( "xppwui.lib" )
 
@@ -59,6 +60,7 @@ ENDCLASS
 ///
 METHOD CustomerForm:init()
   SUPER
+  ::layoutAlign := XBPLAYOUT_LEFT+XBPLAYOUT_TOP+XBPLAYOUT_RIGHT+XBPLAYOUT_BOTTOM
   ::Theme := "modern"
   ::setHTML( ::getFormDefinition() )
 RETURN SELF
@@ -156,7 +158,7 @@ METHOD CustomerForm:getFormDefinition()
      cHTML := StrTran( cHTML, "::STYLES", ::getModernStyles() )
    ELSE
      cHTML := StrTran( cHTML, "::STYLES", ::getDarkStyles() )
-   ENDIF 
+   ENDIF
    cHTML := StrTran( cHTML, "::FIELDS", ::getFormFields() )
    cHTML := StrTran( cHTML, "::SCRIPT", ::getScript() )
    cHTML := StrTran( cHTML, "::THEME", ::Theme )

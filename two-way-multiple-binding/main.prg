@@ -30,6 +30,7 @@ PROCEDURE Main()
    oDialog := XbpDialog():new( AppDesktop(), AppDesktop(), ;
                                {100, 100}, {820, 640}, , .T. )
    oDialog:title := "Xbase++ RichUI for Desktop - machine control"
+   oDialog:drawingArea:clipChildren := .T.
    oDialog:create()
 
    // The HTML dashboard fills the dialog's drawing area completely;

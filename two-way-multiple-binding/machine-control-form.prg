@@ -21,6 +21,7 @@
 /// </copyright>
 ///
 //////////////////////////////////////////////////////////////////////
+#include "xbp.ch"
 
 #pragma library( "xppwui.lib" )
 
@@ -67,6 +68,7 @@ ENDCLASS
 ///
 METHOD MachineControlForm:init()
   SUPER
+  ::layoutAlign := XBPLAYOUT_LEFT+XBPLAYOUT_TOP+XBPLAYOUT_RIGHT+XBPLAYOUT_BOTTOM
   ::DataMgr := MachineDataMgr():new()
   ::setHTML( ::getFormDefinition() )
 RETURN SELF
@@ -93,7 +95,7 @@ RETURN ::DataMgr:getLimits()
 /// </summary>
 ///
 METHOD MachineControlForm:getState()
-   // Note: DTO member names automatically arrive as lowercase in 
+   // Note: DTO member names automatically arrive as lowercase in
    // JavaScript by default.
 RETURN ::DataMgr:getState()
 
@@ -577,7 +579,7 @@ METHOD MachineControlForm:getScript()
        // fetched once, before any component needing a limit is built -
        // see MachineDataMgr:getLimits() for why this is the single
        // source of truth instead of a locally hard-coded copy.
-       // Note: DTO member/property names are automatically transformed to 
+       // Note: DTO member/property names are automatically transformed to
        // lowercase by default!
        const { maxspeed: MAX_SPEED, tempwarn: TEMP_WARN, temptrip: TEMP_TRIP } = View.getLimits();
 
@@ -637,7 +639,7 @@ METHOD MachineControlForm:getScript()
        // MachineDataMgr by one step and returns the new reading; this only
        // ever assigns it to signals, it never derives anything from it.
        function poll() {
-         // Note: DTO member/property names are automatically transformed to 
+         // Note: DTO member/property names are automatically transformed to
          // lowercase by default!
          const state = View.getState();
          speedAct.value  = state.speed;

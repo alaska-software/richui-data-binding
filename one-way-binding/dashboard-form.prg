@@ -21,6 +21,7 @@
 /// </copyright>
 ///
 //////////////////////////////////////////////////////////////////////
+#include "xbp.ch"
 
 #pragma library( "xppwui.lib" )
 
@@ -73,6 +74,7 @@ ENDCLASS
 ///
 METHOD DashboardForm:init()
   SUPER
+  ::layoutAlign := XBPLAYOUT_LEFT+XBPLAYOUT_TOP+XBPLAYOUT_RIGHT+XBPLAYOUT_BOTTOM
   ::RefreshMs := 1000
   ::DataMgr   := DashboardDataMgr():new()
   ::Theme     := "aurora"
@@ -84,7 +86,7 @@ RETURN SELF
 /// Bridge target for `View.getStats()`, called on every poll tick.
 /// Forwards to ::DataMgr:getStats() - the same instance every time, so
 /// it can compare against its own previous snapshot for each KPI's
-/// trend delta. 
+/// trend delta.
 /// </summary>
 ///
 METHOD DashboardForm:getStats()

@@ -25,7 +25,8 @@ PROCEDURE Main()
    // dialog has no other Xbase++ window above it.
    oDialog := XbpDialog():new( AppDesktop(), AppDesktop(), ;
                                {100, 100}, {720, 530}, , .T. )
-   oDialog:title := "Xbase++ RichUI for Desktop - two-way-bindig"
+   oDialog:title := "Xbase++ RichUI for Desktop - two-way-binding"
+   oDialog:drawingArea:clipChildren := .T.
    oDialog:create()
 
    // The HTML form fills the dialog's drawing area completely; its own
@@ -33,7 +34,7 @@ PROCEDURE Main()
    oCForm := CustomerForm():new()
    oCForm:create( oDialog:drawingArea, , {0, 0}, oDialog:drawingArea:currentSize() )
    SetAppFocus(oCForm)
-   
+
    // Blocks here until the dialog is closed.
    oDialog:showModal()
 
