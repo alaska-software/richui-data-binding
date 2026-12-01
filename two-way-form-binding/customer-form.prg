@@ -170,11 +170,16 @@ RETURN cHTML
 /// exchanges (name, age, email, role, notes, active). A field's
 /// `name="..."` is the binding: the page collects every named field of
 /// `<form #person>` into one object (`form.value`) and fills/reads it
-/// the same way, field by field - see ::getCustomer()/::saveCustomer().
+/// the same way, field by field, see ::getCustomer()/::saveCustomer().
 /// To adapt this sample to a different record: change the labels here
 /// and the matching DataObject members in CustomerDataMgr.
 /// ::getScript() needs no change either way, since it only ever passes
 /// `form.value` as a whole.
+///
+/// Note: DTO member names appear as lowercase properties in JavaScript 
+/// by default. Lowercase field names must be used with this default 
+/// for the binding via `name="..."` and the assignment to `form.value` 
+/// to work properly.
 /// </summary>
 ///
 METHOD CustomerForm:getFormFields()
@@ -217,8 +222,8 @@ RETURN cFields
 
 
 /// <summary>
-/// The page's script. `View` is Sciter's bridge back to this object -
-/// each `View.xxx(...)` below calls the matching ::xxx() above.
+/// The page's script. `View` is Sciter's bridge back to this object.
+/// Each `View.xxx(...)` below calls the matching ::xxx() method above.
 /// `document.$(selector)` finds one element by a CSS selector (as used
 /// in ::getStyles()); `.on("click", fn)` attaches a handler to it, the
 /// Sciter/JS equivalent of an Xbp event handler. Loads the record on
@@ -241,6 +246,10 @@ METHOD CustomerForm:getScript()
          });
 
          function load() {
+            // Note: DTO member names appear as lowercase properties by
+            // default. This allows lowercase field names to be matched 
+            // to members in the object returned by `View.getCustomer()`,
+            // regardless of the casing used in method :getCustomer().
             form.value = View.getCustomer();
             status.textContent = "Status: Loaded.";
          }

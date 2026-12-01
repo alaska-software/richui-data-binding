@@ -94,7 +94,7 @@ METHOD MachineDataMgr:getLimits()
    LOCAL oLimits := DataObject():new()
 
    // Note: DTO member names automatically arrive as lowercase in 
-   // JavaScript by default.
+   // JavaScript by default (see HTMLWindowSettings:dtoMemberCasing).
    oLimits:maxSpeed := ::MaxSpeed
    oLimits:tempWarn := ::TempWarn
    oLimits:tempTrip := ::TempTrip
@@ -210,7 +210,7 @@ METHOD MachineDataMgr:getState()
    ENDIF
 
    // Note: DTO member names automatically arrive as lowercase in 
-   // JavaScript by default.
+   // JavaScript by default (see HTMLWindowSettings:dtoMemberCasing).
    oState:speed     := Round( ::ActualSpeed, 0 )
    oState:temp      := Round( ::Temp, 1 )
    oState:tempLevel := cTempLevel

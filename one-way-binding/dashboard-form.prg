@@ -327,6 +327,10 @@ METHOD DashboardForm:getScript()
        // current DOM and updates only what actually changed, instead of
        // tearing down and rebuilding every card and bar on every tick.
        function render() {
+         // Note: DTO member names appear as lowercase properties by
+         // default. Because of this, the data in `data` can be 
+         // successfully patched into the DOM, regardless of the casing 
+         // used in method `:getStats()`.
          const data = View.getStats();
          app.patch(<div id="app"><Main data={data} /></div>);
        }

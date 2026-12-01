@@ -96,7 +96,7 @@ RETURN ::DataMgr:getLimits()
 ///
 METHOD MachineControlForm:getState()
    // Note: DTO member names automatically arrive as lowercase in
-   // JavaScript by default.
+   // JavaScript by default (see HTMLWindowSettings:dtoMemberCasing).
 RETURN ::DataMgr:getState()
 
 
@@ -580,7 +580,7 @@ METHOD MachineControlForm:getScript()
        // see MachineDataMgr:getLimits() for why this is the single
        // source of truth instead of a locally hard-coded copy.
        // Note: DTO member/property names are automatically transformed to
-       // lowercase by default!
+       // lowercase by default (HTMLWindowSettings:dtoMemberCasing)!
        const { maxspeed: MAX_SPEED, tempwarn: TEMP_WARN, temptrip: TEMP_TRIP } = View.getLimits();
 
        const DEG_C      = "\u00B0C";
@@ -640,7 +640,7 @@ METHOD MachineControlForm:getScript()
        // ever assigns it to signals, it never derives anything from it.
        function poll() {
          // Note: DTO member/property names are automatically transformed to
-         // lowercase by default!
+         // lowercase by default (HTMLWindowSettings:dtoMemberCasing)!
          const state = View.getState();
          speedAct.value  = state.speed;
          temp.value      = state.temp;

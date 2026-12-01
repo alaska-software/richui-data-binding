@@ -23,7 +23,10 @@ is built as a plain HTML string and loaded with `:setHTML()` and a small set of
 a global `View` object, so `View.getXxx()` / `View.setXxx()` calls from JavaScript 
 land directly on the Xbase++ object. A `DataObject` passed across that bridge in 
 either direction is converted automatically to/from a plain JS object. No JSON
-and no manual parsing is required. 
+and no manual parsing is required. Member names are lowercased on the way across
+by default, so script reads `state.maxspeed` even if Xbase++ assigned `oState:maxSpeed`.
+This is controlled by `HTMLWindowSettings:dtoMemberCasing` (`"lower"`, `"upper"`
+or `"notouch"`; default `"lower"`).
 
 Each sample delegates the actual data (reading, writing, or simulating a live 
 process) to a separate `...DataMgr` class, keeping "what the page shows" cleanly 
