@@ -25,8 +25,7 @@ land directly on the Xbase++ object. A `DataObject` passed across that bridge in
 either direction is converted automatically to/from a plain JS object. No JSON
 and no manual parsing is required. Member names are lowercased on the way across
 by default, so script reads `state.maxspeed` even if Xbase++ assigned `oState:maxSpeed`.
-This is controlled by `HTMLWindowSettings:dtoMemberCasing` (`"lower"`, `"upper"`
-or `"notouch"`; default `"lower"`).
+This is controlled by the `:dtoMemberCasing` setting in `HTMLWindowSettings`.
 
 Each sample delegates the actual data (reading, writing, or simulating a live 
 process) to a separate `...DataMgr` class, keeping "what the page shows" cleanly 
