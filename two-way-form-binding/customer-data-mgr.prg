@@ -51,9 +51,9 @@ RETURN oCustomer
 /// <summary>
 /// Persists an edited customer record. oCustomer is the DataObject the
 /// Sciter bridge built from the page's `form.value` when the user
-/// clicked Save (or pressed Ctrl-S); see
-/// CustomerForm:saveCustomer(). This sample has no real storage, so it
-/// only prints the name as proof that the data arrived.
+/// clicked Save (or pressed Ctrl-S); see CustomerForm:saveCustomer().
+/// This sample has no real storage, so it only prints the customer data
+/// as proof that the data arrived.
 /// </summary>
 ///
 CLASS METHOD CustomerDataMgr:save( oCustomer )

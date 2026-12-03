@@ -55,7 +55,7 @@ RETURN SELF
 
 
 /// <summary>
-/// Returns one dashboard snapshot as a plain DataObject with two
+/// Returns one dashboard snapshot as a plain DataObject with three
 /// members, matching the shape DashboardForm:getComponents()'s Main/
 /// Card/Bar expect from `View.getStats()`:
 /// - kpis:  array of DataObjects { icon, label, value, delta[, prefixcp] }
@@ -95,7 +95,7 @@ METHOD DashboardDataMgr:getStats()
    LOCAL nI
 
    oKpi         := DataObject():new()
-   oKpi:icon    := "1F465"                       // bust-in-silhouette
+   oKpi:icon    := "1F465"                       // busts in silhouette
    oKpi:label   := "Customers"
    oKpi:value   := RandomInt( 1200, 1300 )
    AAdd( aKpis, oKpi )

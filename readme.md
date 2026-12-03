@@ -67,13 +67,13 @@ edited record back to Xbase++ when the user saves.
 
 - **Two-way binding, whole-record:** `View.getCustomer()` fills `form.value` once at
   startup; `View.saveCustomer(form.value)` sends the entire edited object back in a single
-  round trip, with when clicking the Save button-click, or when pressing Ctrl-S.
-- Plain **HTML form fields** (`<input>`, `<input|number>`, `<input|email>`, `<select>`,
+  round trip when the user clicks the Save button or presses Ctrl-S.
+- Plain **HTML form fields** (`<input>`, `<input|number>`, `<select>`, `<textarea>`,
   `<button|checkbox>`) bound purely by matching `name` attributes to `DataObject` members.
   No JavaScript framework is involved.
 
 **What you learn**: the minimal load/save round trip for a single record, how to write
-a bridge method per each user action (`getCustomer` / `saveCustomer` / `cancel`), and 
+a bridge method for each user action (`getCustomer` / `saveCustomer` / `cancel`), and 
 wiring keyboard shortcuts (Ctrl-S, Esc) through the same `View` bridge.
 
 ---
@@ -110,6 +110,6 @@ one-way-binding\sales-dashboard.exe
 two-way-multiple-binding\machine-control.exe
 ```
 
-Build a target from the Project Explorer in the Xbase++ Workbench (or use `pbuild` on the 
+Build a target from the Project Manager in the Xbase++ Workbench (or use `pbuild` on the 
 commandline) and run the resulting executable from the `run` folder. Each example opens its own 
 top-level `XbpDialog` with the sample's RichUI page filling the entire client area.

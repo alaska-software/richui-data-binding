@@ -21,14 +21,12 @@
 /// </copyright>
 ///
 //////////////////////////////////////////////////////////////////////
-#include "xbp.ch"
 
 #pragma library( "xppwui.lib" )
 
 #include "appevent.ch"
 #include "xbp.ch"
 #include "common.ch"
-
 
 /// <summary>
 /// HTML/Sciter dashboard for one machine/spindle. Hosts the markup

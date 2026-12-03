@@ -30,6 +30,7 @@ PROCEDURE Main()
                                {100, 100}, {820, 440}, , .T. )
    oDialog:title := "Xbase++ RichUI for Desktop - one way binding"
    oDialog:drawingArea:clipChildren := .T.
+   oDialog:taskList := .T.
    oDialog:create()
 
    // The HTML dashboard fills the dialog's drawing area completely;

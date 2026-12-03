@@ -21,14 +21,12 @@
 /// </copyright>
 ///
 //////////////////////////////////////////////////////////////////////
-#include "xbp.ch"
 
 #pragma library( "xppwui.lib" )
 
 #include "appevent.ch"
 #include "xbp.ch"
 #include "common.ch"
-
 
 /// <summary>
 /// Builds its page in ::getFormDefinition() (and the three helpers

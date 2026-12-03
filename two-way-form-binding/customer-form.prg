@@ -18,14 +18,12 @@
 /// </copyright>
 ///
 //////////////////////////////////////////////////////////////////////
-#include "xbp.ch"
 
 #pragma library( "xppwui.lib" )
 
 #include "appevent.ch"
 #include "xbp.ch"
 #include "common.ch"
-
 
 /// <summary>
 /// Builds its page in ::getFormDefinition() (and the three helpers
@@ -106,7 +104,7 @@ RETURN SELF
 
 
 /// <summary>
-/// Assembles the page from three independent pieces - ::getStyles()
+/// Assembles the page from three independent pieces - ::getxxxStyles()
 /// (CSS), ::getFormFields() (the input rows) and ::getScript() (the
 /// binding code) - spliced with StrTran() into this method's own
 /// skeleton (page structure, title, Save/Cancel actions, status line).
@@ -225,7 +223,7 @@ RETURN cFields
 /// The page's script. `View` is Sciter's bridge back to this object.
 /// Each `View.xxx(...)` below calls the matching ::xxx() method above.
 /// `document.$(selector)` finds one element by a CSS selector (as used
-/// in ::getStyles()); `.on("click", fn)` attaches a handler to it, the
+/// in ::getxxxStyles()); `.on("click", fn)` attaches a handler to it, the
 /// Sciter/JS equivalent of an Xbp event handler. Loads the record on
 /// startup, saves it on Save-click or Ctrl-S, cancels on Cancel-click
 /// or Esc. Returned as the bare script body for ::getFormDefinition()
