@@ -78,7 +78,7 @@ wiring keyboard shortcuts (Ctrl-S, Esc) through the same `View` bridge.
 
 ---
 
-## 3. Machine Control — two-way, continuous binding
+## 3. Machine Control — two-way, multiple binding
 
 ![Machine Control](machine-control.png)
 
@@ -86,7 +86,7 @@ A simulated spindle control panel: live speed, temperature and load readouts upd
 continuously. The operator sets a speed setpoint and can start, stop or reset the drive, 
 and an overtemperature trip is shown as a fault state.
 
-- **Two-way, continuous binding:** state flows Xbase++ → page on every poll tick
+- **Two-way, multiple binding:** state flows Xbase++ → page on every poll tick
   (`View.getState()`, every 200 ms), independently of commands flowing page → Xbase++
   immediately as they happen (`setSpeed` / `start` / `stop` / `reset`). These two bindings 
   run at their own pace, not as one request/response pair.
