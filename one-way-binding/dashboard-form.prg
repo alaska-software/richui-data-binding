@@ -220,7 +220,7 @@ METHOD DashboardForm:getComponents()
          return <div class="bar">
            <span class="name">{region.name}{region.leader ? " \u{1F3C6}" : ""}</span>
            <div class="track">
-             <div class="fill" style={`width:${region.percent}%;
+             <div class="fill" style={`width:${region.percent}%; --bar-color:${region.color};
                   background: linear-gradient(to right, ${region.color}88, ${region.color})`} />
            </div>
            <span class="num">{region.value}</span>
@@ -457,7 +457,7 @@ METHOD DashboardForm:getNeoBrutalismStyles()
        .name  { width: 70dip; font-weight: 800; }
        .track { width: *; height: 14dip; background: #ffffff;
                 border: 2dip solid #151515; border-radius: 0; }
-       .fill  { height: 12dip; border-radius: 0; background-image: none !important; }
+       .fill  { height: 12dip; border-radius: 0; background: var(--bar-color) !important; }
        .num   { width: 50dip; text-align: right; font-weight: 900; }
    ENDTEXT
 RETURN cCSS
